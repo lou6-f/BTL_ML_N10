@@ -1,0 +1,39 @@
+# === Python ===
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# === Jupyter Notebook ===
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# === Data (khong push du lieu lon len GitHub; giu thu muc bang .gitkeep) ===
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+*.csv.gz
+*.jsonl
+*.jsonl.gz
+*.parquet
+
+# === Secrets & API credentials ===
+.env
+.env.*
+kaggle.json
+
+# === Logs & temp files ===
+*.log
+*.tmp
+.cache/
+
+# === IDE & OS ===
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

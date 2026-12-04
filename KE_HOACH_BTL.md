@@ -242,11 +242,9 @@ Cần giữ lại những từ phủ định như `not`, `no`, `never` vì chún
 
 ### **Tỷ lệ chia trên mỗi dataset**
 
-Train 80%
-
-20%
-
-8.000 mẫu huấn luyện2.000 mẫu kiểm tra
+- **Train:** 70% (7.000 mẫu huấn luyện)
+- **Validation:** 15% (1.500 mẫu kiểm định, chọn siêu tham số)
+- **Test:** 15% (1.500 mẫu kiểm tra cuối cùng)
 
 **5-Fold Cross Validation trên tập Train**
 
