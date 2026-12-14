@@ -37,3 +37,6 @@ kaggle.json
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# === Models (giu lai mo hinh hoi quy nhe cho demo; bo qua model RF nang) ===
+models/best_rf_classifier_*.joblib

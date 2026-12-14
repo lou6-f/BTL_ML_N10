@@ -1,0 +1,73 @@
+﻿task,dataset,split,model,params,train_time_s,cv_rmse,mae,rmse,r2,cv_macro_f1,accuracy,precision_macro,recall_macro,macro_f1
+regression,Amazon,train,Mean Baseline,strategy=mean,0.001,1.5134,1.2898,1.5132,0.0,,,,,
+regression,Amazon,val,Mean Baseline,strategy=mean,0.001,1.5134,1.2897,1.5128,-0.0,,,,,
+regression,Amazon,train,Linear Regression,default,3.546,2.4511,0.0076,0.0997,0.9957,,,,,
+regression,Amazon,val,Linear Regression,default,3.546,2.4511,1.2948,1.8428,-0.4839,,,,,
+regression,Amazon,train,Ridge Regression,alpha=0.1,1.321,1.1421,0.2191,0.3257,0.9537,,,,,
+regression,Amazon,val,Ridge Regression,alpha=0.1,1.321,1.1421,0.8112,1.1369,0.4353,,,,,
+regression,Amazon,train,Ridge Regression,alpha=1,1.123,1.017,0.4872,0.6563,0.8119,,,,,
+regression,Amazon,val,Ridge Regression,alpha=1,1.123,1.017,0.7593,1.0177,0.5474,,,,,
+regression,Amazon,train,Ridge Regression,alpha=10,1.318,1.1365,0.8288,1.0303,0.5364,,,,,
+regression,Amazon,val,Ridge Regression,alpha=10,1.318,1.1365,0.9027,1.1245,0.4475,,,,,
+regression,Amazon,train,Random Forest Regressor,n_estimators=50,34.29,,0.2895,0.4342,0.9177,,,,,
+regression,Amazon,val,Random Forest Regressor,n_estimators=50,34.29,,0.8185,1.1674,0.4045,,,,,
+regression,Amazon,train,Random Forest Regressor,n_estimators=100,67.41,,0.2868,0.4249,0.9212,,,,,
+regression,Amazon,val,Random Forest Regressor,n_estimators=100,67.41,,0.8128,1.1613,0.4107,,,,,
+regression,Clothing,train,Mean Baseline,strategy=mean,0.001,1.1159,0.9045,1.1158,0.0,,,,,
+regression,Clothing,val,Mean Baseline,strategy=mean,0.001,1.1159,0.9042,1.1151,-0.0,,,,,
+regression,Clothing,train,Linear Regression,default,1.94,1.0875,0.0,0.0001,1.0,,,,,
+regression,Clothing,val,Linear Regression,default,1.94,1.0875,0.808,1.1333,-0.0329,,,,,
+regression,Clothing,train,Ridge Regression,alpha=0.1,1.516,0.8707,0.1674,0.2338,0.9561,,,,,
+regression,Clothing,val,Ridge Regression,alpha=0.1,1.516,0.8707,0.6018,0.8382,0.4349,,,,,
+regression,Clothing,train,Ridge Regression,alpha=1,1.746,0.7573,0.3618,0.4908,0.8065,,,,,
+regression,Clothing,val,Ridge Regression,alpha=1,1.746,0.7573,0.5503,0.7483,0.5496,,,,,
+regression,Clothing,train,Ridge Regression,alpha=10,1.406,0.8446,0.5876,0.766,0.5288,,,,,
+regression,Clothing,val,Ridge Regression,alpha=10,1.406,0.8446,0.6419,0.8349,0.4394,,,,,
+regression,Clothing,train,Random Forest Regressor,n_estimators=50,52.801,,0.2358,0.3328,0.911,,,,,
+regression,Clothing,val,Random Forest Regressor,n_estimators=50,52.801,,0.6552,0.8867,0.3677,,,,,
+regression,Clothing,train,Random Forest Regressor,n_estimators=100,105.314,,0.2344,0.3268,0.9142,,,,,
+regression,Clothing,val,Random Forest Regressor,n_estimators=100,105.314,,0.6512,0.8809,0.376,,,,,
+regression,Amazon,test,Mean Baseline,strategy=mean,0.001,,1.2904,1.5142,-0.0,,,,,
+regression,Amazon,test,Linear Regression,default,3.546,,1.3056,1.8424,-0.4804,,,,,
+regression,Amazon,test,Ridge Regression,alpha=1,1.123,,0.7353,1.0053,0.5592,,,,,
+regression,Amazon,test,Random Forest Regressor,n_estimators=100,67.41,,0.7731,1.1324,0.4407,,,,,
+regression,Clothing,test,Mean Baseline,strategy=mean,0.001,,0.9044,1.1165,-0.0,,,,,
+regression,Clothing,test,Linear Regression,default,1.94,,0.7829,1.1192,-0.0048,,,,,
+regression,Clothing,test,Ridge Regression,alpha=1,1.746,,0.546,0.7476,0.5516,,,,,
+regression,Clothing,test,Random Forest Regressor,n_estimators=100,105.314,,0.6435,0.8754,0.3852,,,,,
+classification,Amazon,train,Majority Baseline,strategy=most_frequent,0.002,,,,,0.2739,0.6974,0.2325,0.3333,0.2739
+classification,Amazon,val,Majority Baseline,strategy=most_frequent,0.002,,,,,0.2739,0.6973,0.2324,0.3333,0.2739
+classification,Amazon,train,Decision Tree,max_depth=10,2.645,,,,,0.4803,0.8021,0.8269,0.5616,0.5945
+classification,Amazon,val,Decision Tree,max_depth=10,2.645,,,,,0.4803,0.7407,0.4841,0.4712,0.4675
+classification,Amazon,train,Decision Tree,max_depth=30,6.962,,,,,0.5129,0.9416,0.9595,0.8595,0.9012
+classification,Amazon,val,Decision Tree,max_depth=30,6.962,,,,,0.5129,0.742,0.5342,0.5095,0.5189
+classification,Amazon,train,Decision Tree,max_depth=None,4.579,,,,,0.5036,0.9993,0.9992,0.9994,0.9993
+classification,Amazon,val,Decision Tree,max_depth=None,4.579,,,,,0.5036,0.704,0.4952,0.4857,0.4899
+classification,Amazon,train,Random Forest,n_estimators=50,3.231,,,,,0.4879,0.9986,0.999,0.9966,0.9978
+classification,Amazon,val,Random Forest,n_estimators=50,3.231,,,,,0.4879,0.794,0.8671,0.4981,0.5077
+classification,Amazon,train,Random Forest,n_estimators=100,4.394,,,,,0.4912,0.9993,0.9995,0.9991,0.9993
+classification,Amazon,val,Random Forest,n_estimators=100,4.394,,,,,0.4912,0.7947,0.8731,0.4955,0.5037
+classification,Clothing,train,Majority Baseline,strategy=most_frequent,0.0,,,,,0.2901,0.7706,0.2569,0.3333,0.2901
+classification,Clothing,val,Majority Baseline,strategy=most_frequent,0.0,,,,,0.2901,0.7707,0.2569,0.3333,0.2902
+classification,Clothing,train,Decision Tree,max_depth=10,3.487,,,,,0.4237,0.8434,0.801,0.5781,0.6399
+classification,Clothing,val,Decision Tree,max_depth=10,3.487,,,,,0.4237,0.756,0.4552,0.4099,0.4189
+classification,Clothing,train,Decision Tree,max_depth=30,4.616,,,,,0.4604,0.969,0.983,0.9137,0.9455
+classification,Clothing,val,Decision Tree,max_depth=30,4.616,,,,,0.4604,0.736,0.4859,0.4778,0.4816
+classification,Clothing,train,Decision Tree,max_depth=None,6.867,,,,,0.4528,1.0,1.0,1.0,1.0
+classification,Clothing,val,Decision Tree,max_depth=None,6.867,,,,,0.4528,0.7173,0.4788,0.4832,0.4802
+classification,Clothing,train,Random Forest,n_estimators=50,2.584,,,,,0.3602,1.0,1.0,1.0,1.0
+classification,Clothing,val,Random Forest,n_estimators=50,2.584,,,,,0.3602,0.782,0.5596,0.3772,0.3709
+classification,Clothing,train,Random Forest,n_estimators=100,3.526,,,,,0.3464,1.0,1.0,1.0,1.0
+classification,Clothing,val,Random Forest,n_estimators=100,3.526,,,,,0.3464,0.7787,0.573,0.3663,0.3545
+classification,Amazon,test,Majority Baseline,strategy=most_frequent,0.002,,,,,,0.6973,0.2324,0.3333,0.2739
+classification,Amazon,test,Decision Tree,max_depth=30,6.962,,,,,,0.7247,0.5139,0.495,0.5006
+classification,Amazon,test,Random Forest,n_estimators=50,3.231,,,,,,0.7813,0.5098,0.4821,0.4829
+classification,Clothing,test,Majority Baseline,strategy=most_frequent,0.0,,,,,,0.7707,0.2569,0.3333,0.2902
+classification,Clothing,test,Decision Tree,max_depth=30,4.616,,,,,,0.7333,0.4647,0.4533,0.4583
+classification,Clothing,test,Random Forest,n_estimators=50,2.584,,,,,,0.7907,0.6684,0.4033,0.416
+regression,Amazon->Clothing,test,Ridge Regression,alpha=1 (cross-domain),,,0.6295,0.8519,0.4179,,,,,
+regression,Clothing->Amazon,test,Ridge Regression,alpha=1 (cross-domain),,,0.9951,1.2164,0.3547,,,,,
+classification,Amazon,val,Random Forest,"n_estimators=50, class_weight=balanced",1.884,,,,,,0.7847,0.771,0.4875,0.4984
+classification,Amazon,test,Random Forest,"n_estimators=50, class_weight=balanced",1.884,,,,,,0.7807,0.6764,0.4841,0.4877
+classification,Clothing,val,Random Forest,"n_estimators=50, class_weight=balanced",1.811,,,,,,0.7813,0.678,0.3689,0.3591
+classification,Clothing,test,Random Forest,"n_estimators=50, class_weight=balanced",1.811,,,,,,0.7813,0.6399,0.3664,0.3544
