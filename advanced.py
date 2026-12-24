@@ -2,11 +2,9 @@
 from urllib.request import urlretrieve
 import joblib
 import numpy as np
-import onnxruntime as ort
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, precision_recall_fscore_support
-from tokenizers import Tokenizer
 from src.preprocessing import DATA_PROCESSED, PROJECT_ROOT, make_tfidf
 
 DOMAINS = ('amazon', 'clothing')
@@ -15,6 +13,8 @@ CACHE = PROJECT_ROOT / '.cache' / 'mini'
 
 
 def encode(texts):
+    import onnxruntime as ort
+    from tokenizers import Tokenizer
     CACHE.mkdir(parents=True, exist_ok=True)
     for filename, remote in [('model.onnx', 'onnx/model_quint8_avx2.onnx'),
                              ('tokenizer.json', 'tokenizer.json')]:
@@ -53,7 +53,16 @@ def scores(y, pred):
     return dict(accuracy=accuracy_score(y, pred), precision=precision, recall=recall, macro_f1=f1)
 
 
-def run():
+def shared_tfidf(source, texts):
+    # Preserve notebook 03's exact term indices at the max_features tie.
+    saved = joblib.load(PROJECT_ROOT / "models" / f"best_sentiment_{source}.joblib")[0]
+    vectorizer = make_tfidf().set_params(vocabulary=dict(saved.vocabulary_)).fit(texts)
+    if not np.allclose(vectorizer.idf_, saved.idf_, atol=1e-12, rtol=0):
+        raise ValueError(f"Training split changed for {source}. Run notebook 03 first.")
+    return vectorizer
+
+
+def run(tfidf_only=False):
     frames = {}
     texts = []
     slices = {}
@@ -64,12 +73,12 @@ def run():
             frames[key] = frame
             slices[key] = slice(len(texts), len(texts) + len(frame))
             texts.extend(frame.review_text.tolist())
-    vectors = encode(texts)
+    vectors = None if tfidf_only else encode(texts)
     rows = []
     for source in DOMAINS:
         train = frames[source, 'train']
-        tfidf = make_tfidf().fit(train.review_text)
-        for method in ('TF-IDF', 'MiniLM'):
+        tfidf = shared_tfidf(source, train.review_text)
+        for method in (('TF-IDF',) if tfidf_only else ('TF-IDF', 'MiniLM')):
             def features(domain, split):
                 if method == 'MiniLM':
                     return vectors[slices[domain, split]]
@@ -92,9 +101,26 @@ def run():
                                  C=best.C, val_macro_f1=best_score, n=len(test), **metrics))
     output = PROJECT_ROOT / 'results' / 'advanced.csv'
     output.parent.mkdir(exist_ok=True)
-    pd.DataFrame(rows).to_csv(output, index=False, float_format='%.6f')
+    if tfidf_only:
+        previous = pd.read_csv(output)
+        mini = previous[previous.representation == "MiniLM"]
+        if len(mini) != 4 or set(zip(mini.source, mini.target)) != {(s,t) for s in DOMAINS for t in DOMAINS}:
+            raise ValueError("Missing MiniLM results. Run the full experiment.")
+        rows.extend(mini.to_dict("records"))
+    frame = pd.DataFrame(rows)
+    reference = pd.read_csv(output.parent / "classification_test_results.csv")
+    for domain in DOMAINS:
+        expected = reference[(reference.Dataset == domain.title()) & (reference.Model == "Logistic Regression")]
+        actual = frame[(frame.source == domain) & (frame.target == domain) & (frame.representation == "TF-IDF")]
+        np.testing.assert_allclose(actual[["accuracy","precision","recall","macro_f1"]].values,
+                                   expected[["Accuracy","Precision_Macro","Recall_Macro","Macro_F1"]].values,
+                                   rtol=0, atol=1e-6, err_msg=f"Notebook 03 mismatch for {domain}")
+    frame.to_csv(output, index=False, float_format='%.6f')
     print(pd.DataFrame(rows).to_string(index=False))
 
 
 if __name__ == '__main__':
-    run()
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--tfidf-only", action="store_true")
+    run(parser.parse_args().tfidf_only)
