@@ -41,3 +41,18 @@ if st.button('Phân tích', type='primary'):
     right.metric('Số sao dự đoán', f'{rating:.2f} / 5')
     st.caption(f'{choice}  ·  {type(classifier[-1]).__name__} + {type(regressor[-1]).__name__}')
     st.write('Hai mô hình dự đoán độc lập. Nhận xét có nhiều ý trái chiều có thể cho hai kết quả khác nhau.')
+    # Exact feature contributions to the margin between the top two classes.
+    import numpy as np
+    vec, clf = classifier[0], classifier[-1]
+    x = vec.transform([cleaned])
+    top, second = np.argsort(-clf.decision_function(x)[0])[:2]
+    impact = x.data * (clf.coef_[top, x.indices] - clf.coef_[second, x.indices])
+    names = vec.get_feature_names_out()[x.indices]
+    with st.expander('Từ nào ảnh hưởng đến dự đoán?'):
+        st.write(f'So sánh {LABELS[clf.classes_[top]]} với {LABELS[clf.classes_[second]]}. '
+                 'Số dương ủng hộ lớp đứng đầu, số âm ủng hộ lớp đứng thứ hai.')
+        idx = np.argsort(-abs(impact))[:6]
+        st.table({'Từ hoặc cụm từ': names[idx].tolist(),
+                  'Đóng góp vào chênh lệch điểm': [f'{v:+.3f}' for v in impact[idx]]})
+        st.caption('Chỉ hiển thị tối đa 6 đặc trưng có ảnh hưởng lớn nhất. Tổng điểm còn '
+                   'phụ thuộc vào hệ số chặn và các từ khác. Các giá trị này không phải xác suất.')

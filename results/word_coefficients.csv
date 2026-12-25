@@ -1,0 +1,49 @@
+dataset,label,feature,coefficient
+amazon,0,not,7.65646685
+amazon,0,terrible,4.68656283
+amazon,0,no,3.63692923
+amazon,0,horrible,3.58205900
+amazon,0,barely,3.40123083
+amazon,0,broke,3.39060472
+amazon,0,waste,3.33115968
+amazon,0,cheap,3.16592660
+amazon,1,but,5.42818894
+amazon,1,however,4.37148627
+amazon,1,have to,3.22192999
+amazon,1,very strong,3.17383820
+amazon,1,is too,3.02443584
+amazon,1,too big,2.89832934
+amazon,1,this mascara,2.85737441
+amazon,1,missing,2.82284834
+amazon,2,love,8.16346392
+amazon,2,great,7.91477524
+amazon,2,perfect,6.28287857
+amazon,2,soft,4.41224896
+amazon,2,nice,4.18745147
+amazon,2,amazing,3.78427783
+amazon,2,ve,3.59789104
+amazon,2,best,3.36182298
+clothing,0,unflattering,3.84837031
+clothing,0,huge,3.39580447
+clothing,0,back,3.21858163
+clothing,0,looked like,3.18439714
+clothing,0,not,3.01506105
+clothing,0,awful,2.94610886
+clothing,0,worst,2.90034599
+clothing,0,cheap,2.87697410
+clothing,1,to love,3.14475035
+clothing,1,however,2.91536044
+clothing,1,not flattering,2.78001063
+clothing,1,well but,2.72982223
+clothing,1,they re,2.68456131
+clothing,1,seem,2.62273679
+clothing,1,not the,2.56956907
+clothing,1,have to,2.47500574
+clothing,2,love,4.78994792
+clothing,2,perfect,4.56460717
+clothing,2,little,4.36360199
+clothing,2,not too,4.27538503
+clothing,2,comfortable,4.25645318
+clothing,2,unique,3.41730108
+clothing,2,flattering,3.38859750
+clothing,2,great,3.33152421

@@ -1,0 +1,5 @@
+source,target,tokens,missing,oov_rate,zero_vectors,macro_f1
+amazon,amazon,51541,3083,0.05981646,8,0.59947006
+amazon,clothing,81398,8648,0.10624340,0,0.51946010
+clothing,amazon,51541,7970,0.15463417,13,0.51015481
+clothing,clothing,81398,2814,0.03457087,0,0.58864291

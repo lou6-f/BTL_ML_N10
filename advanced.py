@@ -12,7 +12,7 @@ ENCODER = 'sentence-transformers/all-MiniLM-L6-v2'
 CACHE = PROJECT_ROOT / '.cache' / 'mini'
 
 
-def encode(texts):
+def encode(texts, batch_size=32):
     import onnxruntime as ort
     from tokenizers import Tokenizer
     CACHE.mkdir(parents=True, exist_ok=True)
@@ -32,8 +32,8 @@ def encode(texts):
                                    providers=['CPUExecutionProvider'])
     order = sorted(range(len(texts)), key=lambda i: len(texts[i]))
     vectors = np.empty((len(texts), 384), dtype=np.float32)
-    for start in range(0, len(order), 32):
-        ids = order[start:start + 32]
+    for start in range(0, len(order), batch_size):
+        ids = order[start:start + batch_size]
         batch = tokenizer.encode_batch([texts[i] for i in ids])
         inputs = {name: np.asarray([getattr(e, field) for e in batch], dtype=np.int64)
                   for name, field in [('input_ids', 'ids'), ('attention_mask', 'attention_mask'),
